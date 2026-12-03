@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Sans, Libre_Baskerville } from "next/font/google";
+import Script from "next/script";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { WhatsAppFab } from "@/components/whatsapp-fab";
@@ -61,6 +62,20 @@ export default function RootLayout({
       lang="es"
       className={`${display.variable} ${sans.variable} h-full antialiased`}
     >
+      <Script
+        src="https://www.googletagmanager.com/gtag/js?id=G-JZKVB6LD1M"
+        strategy="beforeInteractive"
+      />
+      <Script
+        id="google-analytics"
+        strategy="beforeInteractive"
+        dangerouslySetInnerHTML={{
+          __html: `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-JZKVB6LD1M');`,
+        }}
+      />
       <body className="flex min-h-full flex-col font-sans">
         <script
           type="application/ld+json"
