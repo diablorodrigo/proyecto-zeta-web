@@ -39,7 +39,7 @@ export function HomeHero() {
         </p>
         <p className="motion-safe:animate-rise mt-3 max-w-2xl text-[0.95rem] leading-relaxed text-[#efe6d2] [animation-delay:160ms] sm:text-lg">
           Carteras en pesos y dólares, liquidez de corto plazo junto a estudios
-          contables, y análisis financiero externo para empresas chicas.
+          contables, y análisis financiero externo para empresas PyMEs.
         </p>
         <div className="motion-safe:animate-rise mt-5 flex w-full flex-col gap-3 [animation-delay:220ms] sm:w-auto sm:flex-row sm:items-center">
           <Link
