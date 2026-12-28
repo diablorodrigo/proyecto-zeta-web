@@ -75,13 +75,16 @@ export function ContactBlock({
     <section id="contacto" className="border-t border-border/70 bg-secondary/40">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[0.9fr_1.1fr]">
         <div>
-          <p className="text-sm font-semibold text-primary">Contacto</p>
+          <p className="text-sm font-semibold text-primary">
+            Tesorería · Z Contadores
+          </p>
           <h2 className="mt-3 font-display text-3xl font-bold tracking-tight">
-            Quiero que lo veamos con mis números
+            Quiero ver esta caja con criterio de tesorería
           </h2>
           <p className="mt-4 text-muted-foreground">
             Hasta acá no guardamos lo que escribiste. Si nos dejás tus datos,
-            te contactamos con este resultado. También podés escribir directo.
+            te contactamos para hablar de liquidez, excedentes de corto plazo y
+            el trabajo con estudios contables. También podés escribir directo.
           </p>
           <a
             href={whatsappHref}
@@ -97,9 +100,18 @@ export function ContactBlock({
           <p className="mt-3 text-sm text-muted-foreground">
             El mensaje ya viene con el resultado de esta pantalla.
           </p>
-          <p className="mt-6 text-sm">
-            <Link href="/servicios" className="font-medium text-primary hover:underline">
-              Ver los servicios de asesoría
+          <p className="mt-6 flex flex-col gap-2 text-sm">
+            <Link
+              href="/servicios#tesoreria"
+              className="font-medium text-primary hover:underline"
+            >
+              Ver el servicio de tesorería con Z Contadores
+            </Link>
+            <Link
+              href="/contacto?interes=tesoreria"
+              className="font-medium text-primary hover:underline"
+            >
+              Ir a contacto
             </Link>
           </p>
         </div>

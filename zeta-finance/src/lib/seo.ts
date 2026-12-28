@@ -7,10 +7,11 @@ import {
 } from "@/lib/constants";
 import { SITE_URL } from "@/lib/proyeccion/path";
 
-export const HOME_TITLE = "Asesor financiero en Salta | Zeta Finance";
+export const HOME_TITLE =
+  "Asesor financiero en Salta | Inversiones, tesorería y PyMEs";
 
 export const HOME_DESCRIPTION =
-  "Asesoría financiera personal e inversiones en Salta, Argentina. Primera consulta sin costo para entender tu situación y tus objetivos.";
+  "Consultoría financiera en Salta: inversiones y planificación patrimonial, tesorería con Z Contadores y análisis financiero externo para PyMEs. Primera consulta sin costo.";
 
 type OgImage = {
   url: string;
@@ -23,7 +24,7 @@ const DEFAULT_OG_IMAGE: OgImage = {
   url: "/opengraph-image",
   width: 1200,
   height: 630,
-  alt: "Zeta Finance — Asesor financiero en Salta",
+  alt: "Zeta Finance: inversiones, tesorería y análisis para PyMEs",
 };
 
 export function pageMetadata({
@@ -91,7 +92,6 @@ export function organizationJsonLd() {
       name: "Matrícula CNV",
       value: "2103",
     },
-    description:
-      `Asesoría financiera personal e inversiones en Salta, Argentina. ${CNV_CREDENTIAL}.`,
+    description: `Consultoría financiera en Salta: inversiones y planificación patrimonial, tesorería con estudios contables y análisis financiero externo para PyMEs. ${CNV_CREDENTIAL}.`,
   };
 }

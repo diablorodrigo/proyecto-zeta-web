@@ -25,7 +25,7 @@ export default function OpenGraphImage() {
             ¿Cuánto pierde tu plata quieta?
           </div>
           <div style={{ marginTop: 24, fontSize: 30, color: "#3d524c", maxWidth: 860 }}>
-            Mirá, en un minuto, cuánto poder de compra se va si la dejás en la cuenta.
+            Para profesionales, estudios y PyMEs: cuánto poder de compra se va si la caja queda quieta.
           </div>
         </div>
         <div style={{ fontSize: 24 }}>Simulación educativa. No es una recomendación.</div>

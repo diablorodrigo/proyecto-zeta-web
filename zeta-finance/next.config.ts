@@ -15,7 +15,27 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/shop",
-        destination: "/planillas",
+        destination: "/servicios",
+        permanent: true,
+      },
+      {
+        source: "/planillas",
+        destination: "/servicios",
+        permanent: true,
+      },
+      {
+        source: "/simulador",
+        destination: "/servicios",
+        permanent: true,
+      },
+      {
+        source: "/guias",
+        destination: "/",
+        permanent: true,
+      },
+      {
+        source: "/guias/:path*",
+        destination: "/",
         permanent: true,
       },
     ];

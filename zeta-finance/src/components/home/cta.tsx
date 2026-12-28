@@ -18,11 +18,12 @@ export function HomeCta() {
       />
       <div className="relative mx-auto max-w-6xl px-4 py-16 text-center sm:px-6 sm:py-24">
         <h2 className="font-display text-3xl font-bold tracking-tight sm:text-5xl">
-          ¿Damos el primer paso?
+          ¿Hablamos de tu caso?
         </h2>
         <p className="mx-auto mt-4 max-w-xl text-base text-primary-foreground/80 sm:text-lg">
-          Cuéntame en qué punto estás y te digo cómo puedo ayudarte. Sin costo
-          y sin compromiso.
+          Contame si venís por inversiones, por tesorería con tu estudio o por
+          los números de una PyME. La primera conversación es sin costo y sin
+          compromiso.
         </p>
         <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <Link
@@ -32,7 +33,7 @@ export function HomeCta() {
               "w-full bg-background! text-foreground! hover:bg-white! sm:w-auto",
             )}
           >
-            Reservar mi consulta
+            Agendar consulta
             <ArrowRight className="transition-transform duration-200 group-hover/button:translate-x-0.5" />
           </Link>
           <Link

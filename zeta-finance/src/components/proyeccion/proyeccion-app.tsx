@@ -216,7 +216,7 @@ export function ProyeccionApp() {
 
   const mensaje = escenario
     ? [
-        "Hola, vi en Zeta Finance cuánto pierde la plata quieta y quiero verlo con mis números.",
+        "Hola, vi en Zeta Finance cuánto pierde la caja quieta y quiero verlo con tesorería.",
         ingreso != null ? `Ingreso mensual neto: ${formatPesos(ingreso)}.` : null,
         `Plata quieta: ${formatPesos(escenario.monto)} durante ${mesesTexto(escenario.meses)}.`,
         `Si la dejo quieta, pierde ${formatPesos(escenario.perdida.pesos)} (${formatPct(escenario.perdida.porcentaje)}) de poder adquisitivo.`,
@@ -228,7 +228,7 @@ export function ProyeccionApp() {
       ]
         .filter(Boolean)
         .join("\n")
-    : "Hola, quiero ver cuánto pierde la plata quieta con mis números.";
+    : "Hola, quiero ver cuánto pierde la caja quieta y hablar de tesorería.";
 
   const lead = {
     ingreso: ingreso ?? 0,
@@ -262,13 +262,16 @@ export function ProyeccionApp() {
     >
       <section className="border-b border-border/70">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
-          <p className="text-sm font-semibold text-primary">Para el público general</p>
+          <p className="text-sm font-semibold text-primary">
+            Tesorería · Z Contadores
+          </p>
           <h1 className="mt-3 max-w-3xl font-display text-4xl font-bold leading-[1.12] tracking-tight sm:text-5xl">
             ¿Cuánto pierde tu plata quieta?
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-            Tu sueldo pierde valor cada mes que queda quieto. Mirá cuánto en un
-            minuto, con datos públicos y sin registrarte.
+            Si el excedente de un profesional, un estudio contable o una PyME
+            queda en la cuenta, la inflación se lo come. Cargá el monto y mirá
+            el costo en un minuto, con datos públicos y sin registrarte.
           </p>
           <div className="mt-8">
             <ShareBar />
@@ -285,21 +288,21 @@ export function ProyeccionApp() {
           </p>
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
             <div className="space-y-1.5">
-              <Label htmlFor="ingreso">Ingreso mensual neto</Label>
+              <Label htmlFor="ingreso">Ingresos o facturación del mes</Label>
               <MoneyInput
                 id="ingreso"
-                aria-label="Ingreso mensual neto, en pesos"
+                aria-label="Ingresos o facturación del mes, en pesos"
                 placeholder="Ej. 1.500.000"
                 value={ingresoText}
                 onValueChange={(value) => onIngreso(value)}
               />
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="quieto">Monto que queda quieto</Label>
+              <Label htmlFor="quieto">Caja o excedente que queda quieto</Label>
               <MoneyInput
                 id="quieto"
-                aria-label="Monto que queda quieto, en pesos"
-                placeholder="El 30% del ingreso"
+                aria-label="Caja o excedente que queda quieto, en pesos"
+                placeholder="El 30% de los ingresos"
                 value={montoText}
                 onValueChange={(value) => {
                   setMontoTocado(true);
@@ -307,7 +310,7 @@ export function ProyeccionApp() {
                 }}
               />
               <p className="text-xs text-muted-foreground">
-                Arranca en el 30% de tu ingreso. Cambialo si querés.
+                Arranca en el 30% de esos ingresos. Cambialo si querés.
               </p>
             </div>
           </div>

@@ -7,22 +7,11 @@ import {
   INSTAGRAM_HANDLE,
   INSTAGRAM_URL,
   LOCATION_LABEL,
+  NAV_LINKS,
   SITE_DISCLAIMER,
   WHATSAPP_DISPLAY,
   WHATSAPP_URL,
 } from "@/lib/constants";
-import { PROYECCION_PATH } from "@/lib/proyeccion/path";
-
-const FOOTER_LINKS = [
-  { href: "/", label: "Inicio" },
-  { href: "/servicios", label: "Servicios" },
-  { href: "/simulador", label: "Simulador" },
-  { href: PROYECCION_PATH, label: "Tu plata quieta" },
-  { href: "/planillas", label: "Planillas" },
-  { href: "/guias", label: "Guías gratis" },
-  { href: "/sobre-mi", label: "Sobre mí" },
-  { href: "/contacto", label: "Contacto" },
-] as const;
 
 const linkClass =
   "rounded-sm text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
@@ -48,8 +37,8 @@ export function SiteFooter() {
             </span>
           </Link>
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">
-            Asesoría financiera y de inversiones para personas que quieren
-            decidir con criterio.
+            Consultoría financiera: inversiones y patrimonio, tesorería con
+            estudios contables, y análisis externo para PyMEs.
           </p>
           <div className="mt-6 flex flex-wrap gap-2">
             <a
@@ -75,7 +64,7 @@ export function SiteFooter() {
         <nav className="md:col-span-3" aria-label="Pie de página">
           <h2 className="text-sm font-semibold">Navegación</h2>
           <ul className="mt-4 space-y-2.5">
-            {FOOTER_LINKS.map((link) => (
+            {NAV_LINKS.map((link) => (
               <li key={link.href}>
                 <Link href={link.href} className={linkClass}>
                   {link.label}
