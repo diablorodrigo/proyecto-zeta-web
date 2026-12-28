@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Zeta Finance — Asesor financiero en Salta";
+export const alt = "Zeta Finance: inversiones, tesorería y análisis para PyMEs";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -43,7 +43,7 @@ export default function OpenGraphImage() {
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 64, lineHeight: 1.08, fontWeight: 700 }}>
-            Asesor financiero en Salta
+            Inversiones, tesorería y PyMEs
           </div>
           <div
             style={{
@@ -53,7 +53,7 @@ export default function OpenGraphImage() {
               maxWidth: 920,
             }}
           >
-            Asesoría personal e inversiones, con acompañamiento cercano.
+            Consultoría financiera con un plan claro, desde Salta.
           </div>
         </div>
         <div style={{ fontSize: 24, color: "#3d524c" }}>Salta, Argentina</div>

@@ -6,7 +6,7 @@
  * La URL que termina en /exec va en GOOGLE_SHEETS_WEBHOOK_URL, en Production y Preview.
  *
  * Cada fila guarda fecha (horario de Salta), tipo, nombre, teléfono, email,
- * profesión, detalle y mensaje. Las guías llegan con tipo = guia.
+ * profesión, detalle y mensaje. El contacto llega con tipo = contacto.
  * La proyección de plata quieta llega con tipo = proyeccion:
  * el detalle (activos_json) trae ingreso, monto quieto, dólares,
  * horizonte, mejor opción y supuestos. El mensaje es el resumen.

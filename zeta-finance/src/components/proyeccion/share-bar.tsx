@@ -22,7 +22,7 @@ export function ShareBar() {
   }
 
   function shareWhatsapp() {
-    const text = `Mirá cuánto pierde la plata quieta por la inflación: ${pageUrl()}`;
+    const text = `Mirá cuánto pierde la caja quieta por la inflación: ${pageUrl()}`;
     window.open(
       `https://wa.me/?text=${encodeURIComponent(text)}`,
       "_blank",

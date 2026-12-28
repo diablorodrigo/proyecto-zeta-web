@@ -22,23 +22,24 @@ export function HomeHero() {
         <div className="mx-auto max-w-7xl px-4 text-center sm:px-6">
           <p className="hero-kicker motion-safe:animate-rise inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/20 px-3 py-1 text-xs font-medium tracking-[0.18em] text-[#f6efe0] uppercase backdrop-blur-sm sm:text-sm">
             <span className="h-1.5 w-1.5 rounded-full bg-[#d9b46a]" aria-hidden />
-            Asesoría independiente · Salta
+            Consultoría financiera · Salta
           </p>
           <h1 className="hero-headline motion-safe:animate-rise mt-4 font-display font-bold text-[#fbf6ea] [animation-delay:80ms]">
-            Tus finanzas, con un{" "}
-            <em className="hero-gold font-display italic">plan claro</em>{" "}
-            <span className="whitespace-nowrap">y sin letra pequeña</span>
+            Inversiones, tesorería y PyMEs
           </h1>
-          <p className="motion-safe:animate-rise mt-4 text-sm font-medium tracking-wide text-[#f3d79a] [animation-delay:120ms] [text-shadow:0_2px_16px_rgba(0,0,0,0.55)] sm:text-base">
-            Cristian Bernaldez · {CNV_MATRICULA_LABEL}
-          </p>
         </div>
       }
     >
       <div className="mx-auto flex max-w-6xl flex-col items-center px-4 pb-8 text-center sm:px-6 sm:pb-10">
-        <p className="motion-safe:animate-rise max-w-xl text-[0.95rem] leading-relaxed text-[#efe6d2] [animation-delay:160ms] sm:text-lg">
-          Asesoría financiera y de inversiones para decidir con criterio:
-          ordenamos tu situación y armamos una estrategia que puedas sostener.
+        <p className="motion-safe:animate-rise font-display text-2xl italic text-[#f3d79a] [animation-delay:120ms] [text-shadow:0_2px_16px_rgba(0,0,0,0.55)] sm:text-3xl">
+          con un plan claro
+        </p>
+        <p className="motion-safe:animate-rise mt-3 text-sm font-medium tracking-wide text-[#f3d79a] [animation-delay:140ms] [text-shadow:0_2px_16px_rgba(0,0,0,0.55)] sm:text-base">
+          Cristian Bernaldez · {CNV_MATRICULA_LABEL}
+        </p>
+        <p className="motion-safe:animate-rise mt-3 max-w-2xl text-[0.95rem] leading-relaxed text-[#efe6d2] [animation-delay:160ms] sm:text-lg">
+          Carteras en pesos y dólares, liquidez de corto plazo junto a estudios
+          contables, y análisis financiero externo para empresas chicas.
         </p>
         <div className="motion-safe:animate-rise mt-5 flex w-full flex-col gap-3 [animation-delay:220ms] sm:w-auto sm:flex-row sm:items-center">
           <Link
@@ -64,8 +65,15 @@ export function HomeHero() {
             WhatsApp {WHATSAPP_DISPLAY}
           </Link>
         </div>
-        <p className="motion-safe:animate-rise mt-4 text-xs text-[#e6dcc6]/85 [animation-delay:280ms] sm:text-sm">
-          Primera consulta sin costo · Respuesta en menos de 24 h laborables ·{" "}
+        <p className="motion-safe:animate-rise mt-4 max-w-[15.5rem] px-1 text-xs text-[#e6dcc6]/85 [animation-delay:280ms] sm:max-w-none sm:px-0 sm:text-sm">
+          Primera consulta sin costo ·{" "}
+          <Link
+            href="/servicios"
+            className="font-medium text-[#f3d79a] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          >
+            Ver los tres servicios
+          </Link>
+          {" · "}
           <a
             href={INSTAGRAM_URL}
             target="_blank"

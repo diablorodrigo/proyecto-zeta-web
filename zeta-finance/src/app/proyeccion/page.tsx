@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/seo";
 
 const title = "¿Cuánto pierde tu plata quieta?";
 const description =
-  "Mirá cuánto poder de compra pierde la plata que queda en la cuenta y cómo se comparan un plazo fijo, un money market, una caución y las letras hasta su vencimiento.";
+  "Para profesionales, estudios contables y PyMEs: mirá cuánto poder de compra pierde la caja quieta y cómo se comparan un plazo fijo, un money market, una caución y las letras hasta su vencimiento.";
 
 export const metadata: Metadata = pageMetadata({
   title,

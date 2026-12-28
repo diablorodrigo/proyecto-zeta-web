@@ -43,37 +43,83 @@ export function whatsappLink(message?: string) {
 export const NAV_LINKS = [
   { href: "/", label: "Inicio" },
   { href: "/servicios", label: "Servicios" },
-  { href: "/simulador", label: "Simulador" },
-  { href: PROYECCION_PATH, label: "Tu plata" },
-  { href: "/planillas", label: "Planillas" },
-  { href: "/guias", label: "Guías" },
+  { href: PROYECCION_PATH, label: "Tu plata quieta" },
   { href: "/sobre-mi", label: "Sobre mí" },
   { href: "/contacto", label: "Contacto" },
 ] as const;
 
+export const CONTACT_INTERESTS = [
+  { id: "inversiones", label: "Inversiones y planificación patrimonial" },
+  { id: "tesoreria", label: "Tesorería / Z Contadores" },
+  { id: "pymes", label: "Análisis financiero para PyMEs" },
+  { id: "no_se", label: "Todavía no lo sé" },
+] as const;
+
+export type ContactInterestId = (typeof CONTACT_INTERESTS)[number]["id"];
+
 export const SERVICE_LINES = [
   {
-    id: "asesoria",
-    title: "Asesoría financiera personal",
+    id: "inversiones",
+    title: "Inversiones y planificación patrimonial",
+    audience: "Individuos y profesionales",
     description:
-      "Ordenamos tus ingresos, gastos y deudas, y armamos un plan realista de ahorro con objetivos claros.",
+      "Armado y seguimiento de carteras en pesos y dólares para individuos y profesionales, alineado al perfil y objetivos de cada cliente.",
     items: [
-      "Diagnóstico completo de tu situación actual",
-      "Plan de ahorro y fondo de emergencia",
-      "Estrategia para reducir deudas",
-      "Seguimiento mensual de objetivos",
+      "Perfil, horizonte y objetivos, dichos con claridad",
+      "Carteras en pesos y en dólares, explicadas paso a paso",
+      "Seguimiento y ajustes cuando cambia el contexto o tu situación",
+      "Planificación patrimonial de mediano y largo plazo",
     ],
+    contactInterest: "inversiones" as const,
   },
   {
-    id: "inversiones",
-    title: "Inversiones y patrimonio",
+    id: "tesoreria",
+    title: "Manejo de tesorería con Z Contadores",
+    audience: "Estudios contables, profesionales y PyMEs",
     description:
-      "Diseñamos una cartera acorde a tu perfil de riesgo y horizonte, y la revisamos contigo con el tiempo.",
+      "Gestión de liquidez, colocación de excedentes de corto plazo y herramientas de mercado en articulación con estudios contables y sus clientes.",
     items: [
-      "Perfil de riesgo y horizonte de inversión",
-      "Cartera diversificada y explicada paso a paso",
-      "Revisión y rebalanceo periódico",
-      "Planificación patrimonial a largo plazo",
+      "Lectura de la caja y de los excedentes de corto plazo",
+      "Colocación de liquidez con instrumentos de mercado",
+      "Trabajo articulado con el estudio contable y sus clientes",
+      "Seguimiento de vencimientos, liquidez y costo de dejar la plata quieta",
+    ],
+    contactInterest: "tesoreria" as const,
+  },
+  {
+    id: "pymes",
+    title: "Análisis financiero externo para PyMEs",
+    audience: "Dueños y equipos de PyMEs",
+    description:
+      "Dos modalidades claras: un diagnóstico puntual o un acompañamiento mensual, para leer caja, rentabilidad y deuda con números propios.",
+    items: [
+      "Diagnóstico financiero puntual: relevamiento, semáforo por pilares e informe ejecutivo con plan de acción",
+      "Acompañamiento mensual: caja, rentabilidad real en contexto inflacionario y estructura de deuda",
+      "Mirada externa, sin reemplazar al estudio contable",
+      "Informe escrito, para decidir con el mismo mapa",
+    ],
+    contactInterest: "pymes" as const,
+    modalities: [
+      {
+        title: "Diagnóstico financiero puntual",
+        description:
+          "Relevamiento integral, semáforo por pilares e informe ejecutivo con plan de acción.",
+        items: [
+          "Relevamiento de caja, resultados, deuda y capital de trabajo",
+          "Semáforo por pilares, para ver dónde está la tensión",
+          "Informe ejecutivo con un plan de acción concreto",
+        ],
+      },
+      {
+        title: "Acompañamiento mensual",
+        description:
+          "Seguimiento de caja, rentabilidad real en contexto inflacionario y estructura de deuda.",
+        items: [
+          "Seguimiento de caja y de los vencimientos del mes",
+          "Lectura de la rentabilidad real, con inflación de por medio",
+          "Revisión de la estructura de deuda y de su costo",
+        ],
+      },
     ],
   },
 ] as const;
@@ -81,173 +127,53 @@ export const SERVICE_LINES = [
 export const WORK_STEPS = [
   {
     n: "01",
-    title: "Primera consulta",
+    title: "Primera conversación",
     description:
-      "Una llamada gratuita para entender tu situación y tus objetivos.",
+      "Una llamada para entender si venís por inversiones, por tesorería con tu estudio o por los números de una PyME.",
   },
   {
     n: "02",
     title: "Diagnóstico",
     description:
-      "Analizo ingresos, gastos, deudas y ahorro, y te lo explico sin tecnicismos.",
+      "Reviso el caso con tus números: cartera, liquidez o situación de la empresa. Te lo explico sin tecnicismos.",
   },
   {
     n: "03",
-    title: "Plan a medida",
+    title: "Plan escrito",
     description:
-      "Recibes una estrategia escrita, con pasos concretos y plazos.",
+      "Recibís una propuesta clara, con pasos concretos y el alcance de cada modalidad.",
   },
   {
     n: "04",
     title: "Seguimiento",
     description:
-      "Revisiones periódicas para ajustar el plan a tu vida real.",
+      "Revisiones acordadas para ajustar la cartera, la tesorería o el tablero de la PyME.",
   },
 ] as const;
 
 export const FAQ_ITEMS = [
   {
-    q: "¿La primera consulta tiene coste?",
-    a: "No. La primera conversación es gratuita y sin compromiso: revisamos tu situación, tus objetivos y te digo con honestidad si puedo ayudarte.",
+    q: "¿Trabajás solo con inversores particulares?",
+    a: "No. El trabajo cubre tres frentes: inversiones y planificación patrimonial para individuos y profesionales, tesorería junto a estudios contables, y análisis financiero externo para PyMEs.",
   },
   {
-    q: "¿Necesito tener mucho dinero para empezar?",
-    a: "No. Se trabaja igual de bien con quien empieza a ordenar sus gastos que con quien ya tiene un patrimonio para invertir. Lo importante es tener un objetivo.",
+    q: "¿Cómo es el trabajo con estudios contables y Z Contadores?",
+    a: "La tesorería se arma en articulación con el estudio y sus clientes: liquidez, excedentes de corto plazo y herramientas de mercado. El estudio sigue con lo impositivo y contable. Zeta Finance se ocupa de la lectura financiera y de la colocación.",
   },
   {
-    q: "¿Cómo son las sesiones?",
-    a: "Por videollamada o presenciales si estás cerca. Cada sesión termina con acciones concretas y un plan escrito para que sepas exactamente qué hacer.",
+    q: "¿Qué incluye el análisis para una PyME?",
+    a: "Hay dos modalidades. El diagnóstico puntual es un relevamiento integral, con semáforo por pilares e informe ejecutivo con plan de acción. El acompañamiento mensual sigue caja, rentabilidad real en contexto inflacionario y estructura de deuda.",
   },
   {
-    q: "¿Gestionas mi dinero directamente?",
-    a: "No. Tú mantienes el control de tus cuentas en todo momento. Mi trabajo es asesorarte, explicarte cada decisión y acompañarte en su seguimiento.",
+    q: "¿La primera consulta tiene costo?",
+    a: "No. La primera conversación es gratuita y sin compromiso: vemos tu situación, tus objetivos y te digo con honestidad si puedo ayudarte.",
+  },
+  {
+    q: "¿Gestionás el dinero de forma directa?",
+    a: "No. Vos mantenés el control de tus cuentas. Mi trabajo es asesorarte, explicarte cada decisión y acompañarte en el seguimiento. No hay promesa de rentabilidad.",
+  },
+  {
+    q: "¿Hace falta estar en Salta?",
+    a: "No. Las reuniones pueden ser por videollamada. Si estás cerca, también podemos vernos en persona.",
   },
 ] as const;
-
-export const RISK_PROFILES = [
-  {
-    id: "conservador" as const,
-    nombre: "Conservador",
-    descripcion:
-      "Priorizás cuidar el capital. Volatilidad baja y foco en renta fija.",
-    rendimiento: "8,2%",
-    volatilidad: "5,4%",
-  },
-  {
-    id: "moderado" as const,
-    nombre: "Moderado",
-    descripcion:
-      "Equilibrio entre crecimiento y estabilidad. Mix de renta fija y acciones.",
-    rendimiento: "13,6%",
-    volatilidad: "11,8%",
-  },
-  {
-    id: "agresivo" as const,
-    nombre: "Agresivo",
-    descripcion:
-      "Máxima exposición a renta variable. Aceptás caídas por mayor retorno.",
-    rendimiento: "19,4%",
-    volatilidad: "18,2%",
-  },
-];
-
-export type RiskProfileId = (typeof RISK_PROFILES)[number]["id"];
-
-export const INSTRUMENTS = [
-  { id: "acciones_ar", nombre: "Acciones Argentinas", sigla: "A" },
-  { id: "cedears", nombre: "CE.DE.AR", sigla: "CE" },
-  { id: "bonos_usd", nombre: "Bonos soberanos en dólares", sigla: "BD" },
-  { id: "tbills", nombre: "Bonos EEUU", sigla: "BE" },
-  { id: "acciones_eu", nombre: "Acciones Europeas", sigla: "EU" },
-  { id: "plazo_fijo", nombre: "Plazo fijo", sigla: "PF" },
-  { id: "renta_fija_ars", nombre: "Renta fija en pesos", sigla: "RF" },
-] as const;
-
-export type InstrumentId = (typeof INSTRUMENTS)[number]["id"];
-
-export const TARGET_ALLOCATIONS: Record<
-  RiskProfileId,
-  Record<InstrumentId, number>
-> = {
-  conservador: {
-    acciones_ar: 5,
-    cedears: 5,
-    bonos_usd: 20,
-    tbills: 25,
-    acciones_eu: 5,
-    plazo_fijo: 20,
-    renta_fija_ars: 20,
-  },
-  moderado: {
-    acciones_ar: 15,
-    cedears: 20,
-    bonos_usd: 20,
-    tbills: 10,
-    acciones_eu: 10,
-    plazo_fijo: 10,
-    renta_fija_ars: 15,
-  },
-  agresivo: {
-    acciones_ar: 30,
-    cedears: 30,
-    bonos_usd: 15,
-    tbills: 0,
-    acciones_eu: 15,
-    plazo_fijo: 5,
-    renta_fija_ars: 5,
-  },
-};
-
-export function emptyAllocation(): Record<InstrumentId, number> {
-  return Object.fromEntries(
-    INSTRUMENTS.map((i) => [i.id, 0]),
-  ) as Record<InstrumentId, number>;
-}
-
-export function scoreAllocation(
-  profileId: RiskProfileId,
-  allocation: Record<InstrumentId, number>,
-) {
-  const target = TARGET_ALLOCATIONS[profileId];
-  const totalDiff = INSTRUMENTS.reduce(
-    (acc, inst) =>
-      acc + Math.abs((allocation[inst.id] ?? 0) - (target[inst.id] ?? 0)),
-    0,
-  );
-  const puntaje = Math.max(0, Math.round(100 - totalDiff / 2));
-  const diversificacion = Math.round(
-    (INSTRUMENTS.filter((i) => (allocation[i.id] ?? 0) > 0).length /
-      INSTRUMENTS.length) *
-      100,
-  );
-  const desvios = INSTRUMENTS.map((activo) => ({
-    activo,
-    diferencia: (allocation[activo.id] ?? 0) - (target[activo.id] ?? 0),
-  }))
-    .sort((a, b) => Math.abs(b.diferencia) - Math.abs(a.diferencia))
-    .slice(0, 3);
-
-  const profileName =
-    RISK_PROFILES.find((p) => p.id === profileId)?.nombre.toLowerCase() ??
-    profileId;
-
-  let etiqueta = "Podés afinar la puntería";
-  let titulo = "Tu cartera se aleja del perfil elegido";
-  let detalle = `Hay desvíos relevantes respecto de la cartera de referencia para un perfil ${profileName}.`;
-
-  if (puntaje >= 85) {
-    etiqueta = "Muy asertivo";
-    titulo = `Cartera de perfil ${profileName} muy bien calibrada`;
-    detalle = `Tu distribución coincide casi punto por punto con la cartera de referencia para un perfil ${profileName}.`;
-  } else if (puntaje >= 70) {
-    etiqueta = "Bien encaminado";
-    titulo = `Cartera de perfil ${profileName} con buen equilibrio`;
-    detalle = `Estás cerca del mix ideal. Con pequeños ajustes queda todavía más alineada.`;
-  } else if (puntaje >= 50) {
-    etiqueta = "Ajustable";
-    titulo = `Cartera de perfil ${profileName} con desvíos importantes`;
-    detalle = `Hay espacio para rebalancear y acercarte al perfil ${profileName} sin perder tu intención de inversión.`;
-  }
-
-  return { puntaje, etiqueta, titulo, detalle, diversificacion, desvios };
-}

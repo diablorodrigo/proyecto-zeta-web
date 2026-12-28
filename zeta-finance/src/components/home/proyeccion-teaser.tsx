@@ -11,27 +11,38 @@ export function HomeProyeccionTeaser() {
         <div className="flex flex-col gap-8 rounded-3xl border border-border bg-[#fbfaf6] px-6 py-10 sm:px-10 md:flex-row md:items-center md:justify-between">
           <div className="max-w-xl">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">
-              Para empezar
+              Tesorería · Z Contadores
             </p>
             <h2 className="mt-3 font-display text-3xl font-bold tracking-tight sm:text-4xl">
-              ¿Cuánto pierde tu plata quieta?
+              ¿Cuánto pierde la caja quieta?
             </h2>
             <p className="mt-4 text-muted-foreground">
-              Si el sueldo queda en la cuenta, la inflación se lo come. Cargá tu
-              ingreso y mirá, en pesos de hoy, cuánto pierde y qué pasa con un
-              plazo fijo, un fondo de dinero, una caución o una letra.
+              Para profesionales, estudios contables y PyMEs: si el excedente
+              queda en la cuenta, la inflación se lo come. Cargá el monto y
+              mirá, en pesos de hoy, el costo de esa plata quieta.
             </p>
           </div>
-          <Link
-            href={PROYECCION_PATH}
-            className={cn(
-              buttonVariants({ size: "lg" }),
-              "shrink-0 bg-primary text-primary-foreground",
-            )}
-          >
-            Ver cuánto pierde
-            <ArrowRight className="h-4 w-4" />
-          </Link>
+          <div className="flex shrink-0 flex-col gap-3 sm:flex-row md:flex-col">
+            <Link
+              href={PROYECCION_PATH}
+              className={cn(
+                buttonVariants({ size: "lg" }),
+                "bg-primary text-primary-foreground",
+              )}
+            >
+              Calcular el costo
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link
+              href="/contacto?interes=tesoreria"
+              className={cn(
+                buttonVariants({ variant: "outline", size: "lg" }),
+                "border-border bg-white",
+              )}
+            >
+              Consultar tesorería
+            </Link>
+          </div>
         </div>
       </div>
     </section>

@@ -1,70 +1,13 @@
 import { z } from "zod";
-import { getGuia, GUIA_SLUGS } from "@/lib/guias";
-
-export const assetSchema = z.object({
-  ticker: z
-    .string()
-    .trim()
-    .min(1, "Ticker requerido")
-    .max(12)
-    .transform((v) => v.toUpperCase()),
-  purchaseDate: z
-    .string()
-    .regex(/^\d{4}-\d{2}-\d{2}$/, "Fecha inválida"),
-  quantity: z.coerce.number().positive("Cantidad debe ser positiva"),
-});
 
 export const leadSchema = z.discriminatedUnion("tipo", [
-  z.object({
-    tipo: z.literal("cartera"),
-    nombre: z.string().trim().min(2).max(120),
-    telefono: z.string().trim().min(6).max(40),
-    email: z.union([z.literal(""), z.string().trim().email()]),
-    activos: z.array(assetSchema).min(1),
-    mensaje: z.string().trim().max(2000).optional(),
-    evaluacion: z
-      .object({
-        valorEstimado: z.number().optional(),
-        valorBenchmark: z.number().optional(),
-        diferenciaPct: z.number().optional(),
-      })
-      .optional(),
-  }),
-  z.object({
-    tipo: z.literal("reunion"),
-    nombre: z.string().trim().min(2).max(120),
-    telefono: z.string().trim().min(6).max(40),
-    email: z.union([z.literal(""), z.string().trim().email()]),
-    mensaje: z.string().trim().max(2000).optional(),
-  }),
   z.object({
     tipo: z.literal("contacto"),
     nombre: z.string().trim().min(2).max(120),
     telefono: z.union([z.literal(""), z.string().trim().min(6).max(40)]),
     email: z.string().trim().email(),
-    interes: z.enum([
-      "asesoria",
-      "inversiones",
-      "no_se",
-    ]),
+    interes: z.enum(["inversiones", "tesoreria", "pymes", "no_se"]),
     mensaje: z.string().trim().max(4000).optional(),
-  }),
-  z.object({
-    tipo: z.literal("simulacion"),
-    nombre: z.string().trim().min(1).max(80),
-    apellido: z.string().trim().min(1).max(80),
-    telefono: z.string().trim().min(6).max(40),
-    email: z.string().trim().email(),
-    perfil: z.enum(["conservador", "moderado", "agresivo"]),
-    asignacion: z.record(z.string(), z.number()),
-    puntaje: z.number().min(0).max(100),
-    mensaje: z.string().trim().max(2000).optional(),
-  }),
-  z.object({
-    tipo: z.literal("guia"),
-    nombre: z.string().trim().min(2).max(120),
-    email: z.string().trim().max(160).email(),
-    profesion: z.enum(GUIA_SLUGS),
   }),
   z.object({
     tipo: z.literal("proyeccion"),
@@ -117,13 +60,6 @@ export async function forwardLeadToSheets(
   const webhook = process.env.GOOGLE_SHEETS_WEBHOOK_URL?.trim();
 
   const ahora = new Date();
-  const nombreCompleto =
-    payload.tipo === "simulacion"
-      ? `${payload.nombre} ${payload.apellido}`.trim()
-      : payload.nombre;
-  const guia = payload.tipo === "guia" ? getGuia(payload.profesion) : undefined;
-  const profesion = guia?.nombre ?? "";
-
   const row = {
     timestamp: ahora.toISOString(),
     fecha: new Intl.DateTimeFormat("es-AR", {
@@ -136,65 +72,35 @@ export async function forwardLeadToSheets(
       hourCycle: "h23",
     }).format(ahora),
     tipo: payload.tipo,
-    nombre: nombreCompleto,
-    telefono: "telefono" in payload ? payload.telefono || "" : "",
+    nombre: payload.nombre,
+    telefono: payload.telefono || "",
     email:
       "email" in payload && payload.email
         ? payload.email.trim().toLowerCase()
         : "",
-    profesion,
+    profesion: "",
     activos_json:
-      payload.tipo === "cartera"
-        ? JSON.stringify(payload.activos)
-        : payload.tipo === "simulacion"
-          ? JSON.stringify({
-              perfil: payload.perfil,
-              asignacion: payload.asignacion,
-              puntaje: payload.puntaje,
-            })
-          : payload.tipo === "contacto"
-            ? JSON.stringify({ interes: payload.interes })
-            : payload.tipo === "guia"
-              ? JSON.stringify({
-                  profesion: payload.profesion,
-                  etiqueta: profesion,
-                })
-              : payload.tipo === "proyeccion"
-                ? JSON.stringify({
-                    ingreso: payload.ingreso,
-                    montoQuieto: payload.montoQuieto,
-                    usd: payload.usd ?? 0,
-                    horizonteMeses: payload.horizonteMeses,
-                    mejorOpcion: payload.mejorOpcion,
-                    supuestos: payload.supuestos ?? null,
-                  })
-                : "",
+      payload.tipo === "contacto"
+        ? JSON.stringify({ interes: payload.interes })
+        : JSON.stringify({
+            ingreso: payload.ingreso,
+            montoQuieto: payload.montoQuieto,
+            usd: payload.usd ?? 0,
+            horizonteMeses: payload.horizonteMeses,
+            mejorOpcion: payload.mejorOpcion,
+            supuestos: payload.supuestos ?? null,
+          }),
     mensaje:
-      payload.tipo === "guia"
-        ? `Guía gratis: ${profesion}`
-        : "mensaje" in payload && payload.mensaje
-          ? payload.mensaje
-          : payload.tipo === "cartera" && payload.evaluacion
-            ? JSON.stringify(payload.evaluacion)
-            : "",
+      "mensaje" in payload && payload.mensaje ? payload.mensaje : "",
   };
 
   if (!webhook) {
-    if (payload.tipo === "guia") {
-      console.warn(
-        "[leads:guia] sin GOOGLE_SHEETS_WEBHOOK_URL: el PDF se entrega, pero el lead no queda en la hoja",
-        JSON.stringify(row),
-      );
-    } else {
-      console.info("[leads:demo]", JSON.stringify(row, null, 2));
-    }
+    console.info("[leads:demo]", JSON.stringify(row, null, 2));
     return {
       ok: true,
       mode: "demo",
       message:
-        payload.tipo === "guia"
-          ? "Listo. Ya podés abrir la guía."
-          : "Recibimos tu solicitud (modo demo). Pronto te contactamos por WhatsApp.",
+        "Recibimos tu solicitud (modo demo). Pronto te contactamos por WhatsApp.",
     };
   }
 
@@ -216,10 +122,7 @@ export async function forwardLeadToSheets(
   return {
     ok: true,
     mode: "sheets",
-    message:
-      payload.tipo === "guia"
-        ? "Listo. Ya podés abrir la guía."
-        : "¡Listo! Recibimos tu solicitud. Te contactamos a la brevedad.",
+    message: "¡Listo! Recibimos tu solicitud. Te contactamos a la brevedad.",
   };
 }
 

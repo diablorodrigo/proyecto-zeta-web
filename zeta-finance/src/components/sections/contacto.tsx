@@ -11,26 +11,25 @@ import { Textarea } from "@/components/ui/textarea";
 import { buttonVariants } from "@/components/ui/button";
 import {
   CONTACT_EMAIL,
+  CONTACT_INTERESTS,
   INSTAGRAM_HANDLE,
   INSTAGRAM_URL,
   LOCATION_LABEL,
   WHATSAPP_DISPLAY,
   WHATSAPP_URL,
+  type ContactInterestId,
 } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 
-const INTERESTS = [
-  { id: "asesoria", label: "Asesoría financiera personal" },
-  { id: "inversiones", label: "Inversiones y patrimonio" },
-  { id: "no_se", label: "Todavía no lo sé" },
-] as const;
-
-export function ContactForm() {
+export function ContactForm({
+  initialInterest = "no_se",
+}: {
+  initialInterest?: ContactInterestId;
+}) {
   const [nombre, setNombre] = useState("");
   const [email, setEmail] = useState("");
   const [telefono, setTelefono] = useState("");
-  const [interes, setInteres] =
-    useState<(typeof INTERESTS)[number]["id"]>("asesoria");
+  const [interes, setInteres] = useState<ContactInterestId>(initialInterest);
   const [mensaje, setMensaje] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
@@ -99,8 +98,9 @@ export function ContactForm() {
           Contacto
         </h1>
         <p className="mt-3 text-muted-foreground">
-          Cuéntame brevemente tu situación y qué te gustaría conseguir. La
-          primera consulta es gratuita y sin compromiso.
+          Contame si venís por inversiones, por tesorería con tu estudio o por
+          los números de una PyME. La primera consulta es gratuita y sin
+          compromiso.
         </p>
 
         <div className="mt-8 space-y-4">
@@ -133,7 +133,7 @@ export function ContactForm() {
           </div>
           <fieldset className="space-y-2">
             <legend className="text-sm font-medium">Me interesa</legend>
-            {INTERESTS.map((option) => (
+            {CONTACT_INTERESTS.map((option) => (
               <label
                 key={option.id}
                 className="flex cursor-pointer items-center gap-2 text-sm"
@@ -151,7 +151,7 @@ export function ContactForm() {
             ))}
           </fieldset>
           <div className="space-y-1.5">
-            <Label htmlFor="c-msg">Cuéntame tu situación</Label>
+            <Label htmlFor="c-msg">Contame tu situación</Label>
             <Textarea
               id="c-msg"
               rows={5}
