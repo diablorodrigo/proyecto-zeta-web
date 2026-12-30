@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import {
+  ADVISOR_NAME,
   CNV_CREDENTIAL,
+  CNV_MATRICULA,
   CONTACT_EMAIL,
   INSTAGRAM_URL,
   WHATSAPP_DISPLAY,
+  WHATSAPP_URL,
 } from "@/lib/constants";
 import { SITE_URL } from "@/lib/proyeccion/path";
 
@@ -68,9 +71,63 @@ export function pageMetadata({
   };
 }
 
+const POSTAL_ADDRESS = {
+  "@type": "PostalAddress",
+  addressLocality: "Salta",
+  addressRegion: "Salta",
+  addressCountry: "AR",
+} as const;
+
+const AREA_SERVED = [
+  {
+    "@type": "Country",
+    name: "Argentina",
+  },
+  {
+    "@type": "AdministrativeArea",
+    name: "Salta",
+  },
+] as const;
+
+const CONTACT_POINTS = [
+  {
+    "@type": "ContactPoint",
+    contactType: "WhatsApp",
+    telephone: WHATSAPP_DISPLAY,
+    url: WHATSAPP_URL,
+    availableLanguage: "Spanish",
+    areaServed: "AR",
+    hoursAvailable: {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+      ],
+      opens: "09:00",
+      closes: "18:00",
+    },
+  },
+  {
+    "@type": "ContactPoint",
+    contactType: "email",
+    email: CONTACT_EMAIL,
+    availableLanguage: "Spanish",
+    areaServed: "AR",
+  },
+] as const;
+
+const CNV_IDENTIFIER = {
+  "@type": "PropertyValue",
+  propertyID: "CNV",
+  name: "Matrícula CNV",
+  value: CNV_MATRICULA,
+} as const;
+
 export function organizationJsonLd() {
   return {
-    "@context": "https://schema.org",
     "@type": ["FinancialService", "Organization"],
     "@id": `${SITE_URL}/#organization`,
     name: "Zeta Finance",
@@ -79,19 +136,38 @@ export function organizationJsonLd() {
     image: `${SITE_URL}/logo-zeta-finance.png`,
     email: CONTACT_EMAIL,
     telephone: WHATSAPP_DISPLAY,
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Salta",
-      addressCountry: "AR",
-    },
-    areaServed: "Salta, Argentina",
+    address: POSTAL_ADDRESS,
+    areaServed: AREA_SERVED,
+    contactPoint: CONTACT_POINTS,
     sameAs: [INSTAGRAM_URL],
-    identifier: {
-      "@type": "PropertyValue",
-      propertyID: "CNV",
-      name: "Matrícula CNV",
-      value: "2103",
-    },
+    identifier: CNV_IDENTIFIER,
     description: `Consultoría financiera en Salta: inversiones y planificación patrimonial, tesorería con estudios contables y análisis financiero externo para PyMEs. ${CNV_CREDENTIAL}.`,
+  };
+}
+
+export function personJsonLd() {
+  return {
+    "@type": "Person",
+    "@id": `${SITE_URL}/#cristian-bernaldez`,
+    name: ADVISOR_NAME,
+    url: `${SITE_URL}/sobre-mi`,
+    jobTitle: "Asesor financiero matriculado por la CNV",
+    email: CONTACT_EMAIL,
+    telephone: WHATSAPP_DISPLAY,
+    address: POSTAL_ADDRESS,
+    areaServed: AREA_SERVED,
+    contactPoint: CONTACT_POINTS,
+    sameAs: [INSTAGRAM_URL],
+    identifier: CNV_IDENTIFIER,
+    worksFor: { "@id": `${SITE_URL}/#organization` },
+    description: CNV_CREDENTIAL,
+  };
+}
+
+/** JSON-LD del layout: FinancialService de Zeta Finance y Person de Cristian Bernaldez. */
+export function siteJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [organizationJsonLd(), personJsonLd()],
   };
 }
