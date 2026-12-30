@@ -7,6 +7,7 @@ const ROUTES = [
   PROYECCION_PATH,
   "/sobre-mi",
   "/contacto",
+  "/llms.txt",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

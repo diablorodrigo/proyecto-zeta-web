@@ -5,7 +5,7 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { WhatsAppFab } from "@/components/whatsapp-fab";
 import { SITE_URL } from "@/lib/proyeccion/path";
-import { HOME_DESCRIPTION, HOME_TITLE, organizationJsonLd } from "@/lib/seo";
+import { HOME_DESCRIPTION, HOME_TITLE, siteJsonLd } from "@/lib/seo";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { ClickTracker } from "@/components/click-tracker";
@@ -80,7 +80,7 @@ gtag('config', 'G-JZKVB6LD1M');`,
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(organizationJsonLd()).replace(
+            __html: JSON.stringify(siteJsonLd()).replace(
               /</g,
               "\\u003c",
             ),
